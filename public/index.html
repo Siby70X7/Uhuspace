@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06060f">
+<title>UHU AR · seu espaço no mundo real</title>
+<style>
+:root{--c:#5ee7ff;--v:#b46bff;--m:#ff2bd6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#1a1450,#06060f 62%) fixed;color:#effcff;font:16px/1.45 system-ui,sans-serif;min-height:100vh}
+main{max-width:480px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 26px) 18px 70px}
+h1{font-weight:300;font-size:32px;letter-spacing:.03em;margin:6px 0 4px}h1 b{color:var(--c);text-shadow:0 0 18px var(--c);font-weight:600}h2{font-weight:400;font-size:19px;margin:0 0 6px}
+p,small{color:#9fb8d6;margin:6px 0}
+.g{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(110,200,255,.04) 60%,rgba(180,107,255,.09));border:1px solid rgba(110,235,255,.42);border-radius:22px;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 0 26px rgba(80,220,255,.16),inset 0 0 22px rgba(120,230,255,.07)}
+button,input,textarea,select{font:inherit;color:inherit}
+.b{display:block;width:100%;padding:15px;margin:10px 0;border-radius:16px;border:1px solid var(--c);background:rgba(94,231,255,.12);font-weight:600;text-align:center;text-decoration:none;box-shadow:0 0 18px rgba(94,231,255,.3);cursor:pointer;color:#effcff}
+.b.s{border-color:rgba(255,255,255,.2);background:none;box-shadow:none;font-weight:400}.b:disabled{opacity:.4}
+input,textarea,select{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.38)}
+.card{padding:18px;margin:14px 0}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:8px 0}.row .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.26),rgba(255,255,255,.03) 70%);box-shadow:0 0 12px var(--c),inset 0 0 12px var(--c)}
+.dc svg{width:55%;height:55%;filter:drop-shadow(0 0 4px var(--c))}.dc.on{background:var(--c);color:#06141a}
+.sm{padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:none;cursor:pointer}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+video,#mk{width:100%;border-radius:18px;margin-top:8px}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(2,2,12,.8);overflow:auto;padding:16px}#modal .g{max-width:440px;margin:auto;padding:18px;background:#0d0d24}
+[hidden]{display:none!important}
+a-scene{position:fixed!important;inset:0;z-index:5}
+#hud{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;display:flex;gap:8px;align-items:center}
+#hud button,#st{padding:9px 14px;border-radius:20px;border:1px solid rgba(94,231,255,.5);background:rgba(6,10,30,.78);color:#bff6ff;font-size:.9rem}#st{flex:1;text-align:center}
+#os{position:fixed;z-index:25;left:50%;top:calc(env(safe-area-inset-top,0px) + 66px);width:min(94vw,440px);max-height:68vh;overflow:auto;transform:translateX(-50%);padding:14px;background:linear-gradient(150deg,rgba(14,22,52,.8),rgba(44,16,76,.66))}
+#os.in{animation:ent .5s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes ent{from{opacity:0;transform:translateX(-50%) translateY(26px) scale(.96)}to{opacity:1;transform:translateX(-50%)}}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:10px}.nv{width:38px;height:38px;border-radius:50%;border:1px solid rgba(94,231,255,.5);background:rgba(94,231,255,.08);color:#bff6ff;font-size:1.3rem;display:grid;place-items:center;padding:0;cursor:pointer}.nv:disabled{opacity:.3}.nv svg{width:18px;height:18px}
+.path{flex:1;text-align:right;font-size:.74rem;letter-spacing:.08em;color:#8ff1ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#os h2{text-shadow:0 0 14px rgba(94,231,255,.6)}.desc{white-space:pre-line;color:#d8f6ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 4px;margin-top:14px}
+.it{background:none;border:0;color:#effcff;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:0}
+.it .dc{width:68px;height:68px;animation:pu 2.4s ease-in-out infinite}.it .lb{font-size:.9rem;font-weight:600;color:var(--c);text-shadow:0 0 8px var(--c);line-height:1.1}
+@keyframes pu{50%{transform:scale(1.06);box-shadow:0 0 24px var(--c),inset 0 0 16px var(--c)}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head><body>
+<main id="home">
+<h1>UHU <b>AR</b></h1><p>Fotografe um objeto do seu espaço. Quando alguém apontar a câmera para ele, aparece o seu sistema: pastas, descrições e links.</p>
+<button class="b" id="new">Criar meu espaço AR</button>
+<div id="mine" class="g card" hidden><h2>Meus espaços</h2><div id="minel"></div></div>
+</main>
+<main id="make" hidden>
+<button class="sm" id="mback">‹ Início</button>
+<div class="g card"><h2>1. Foto do marcador</h2><p>Aponte para um objeto cheio de detalhes: cartaz, logotipo, embalagem, quadro. Evite superfície lisa ou brilhante.</p>
+<video id="vid" playsinline muted hidden></video><img id="mk" alt="" hidden>
+<button class="b" id="cam">Abrir a câmera</button><button class="b" id="shot" hidden>Tirar a foto</button>
+<label class="b s" style="margin-top:0">Ou escolher da galeria<input id="file" type="file" accept="image/*" hidden></label><p id="q"></p></div>
+<div class="g card"><h2>2. Monte seu sistema</h2><input id="title" placeholder="Nome do seu espaço" maxlength="60">
+<small id="crumb"></small><button class="sm" id="up" hidden>‹ Subir uma pasta</button><div id="list"></div>
+<button class="b s" id="add">+ Novo item</button></div>
+<button class="b" id="pub">Publicar no Cloudflare</button><p id="msg"></p>
+<div id="done" class="g card" hidden><h2>Pronto</h2><p>Link público para compartilhar:</p><a class="b s" id="pl"></a><a class="b" id="test">Testar agora</a><p><small>Link privado de edição. Guarde e não compartilhe:</small></p><input id="el" readonly></div>
+</main>
+<div id="modal" hidden><div class="g"><h2 id="mt">Item</h2>
+<select id="ft"><option value="folder">Pasta</option><option value="link">Link externo</option><option value="note">Nota com descrição</option></select>
+<input id="fn" placeholder="Título" maxlength="60"><textarea id="fd" rows="3" placeholder="Descrição" maxlength="600"></textarea><input id="fu" type="url" placeholder="https://" maxlength="300">
+<div class="pk" id="fi"></div><div class="pk" id="fc"></div>
+<button class="b" id="fs">Salvar</button><button class="b s" id="fx">Excluir</button><button class="b s" id="fcl">Cancelar</button></div></div>
+<div id="hud" hidden><button id="out">Sair</button><div id="st">Abrindo a câmera…</div><button id="pin">Fixar</button></div>
+<div id="os" class="g" hidden></div>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const IC={folder:'M3 7h6l2 2h10v10H3z',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',note:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',pin:'M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4',phone:'M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2',cart:'M3 4h2l2.5 11h10L20 7H6',music:'M9 18V6l11-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z',play:'M8 5l11 7-11 7z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',gear:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z'};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+IC[k]+'"/></svg>';
+const COL=['#5ee7ff','#b46bff','#ff2bd6','#b6ff5e','#ffcf5e','#ff5a8a'],uid=()=>Math.random().toString(36).slice(2,9);
+let S={title:'',r:.75,items:[]},ed={cur:'',id:null,key:null,marker:null},hist=[''],hi=0,stream=null;
+const crumb=id=>{const a=[];for(let x=S.items.find(i=>i.id===id);x;x=S.items.find(i=>i.id===x.p))a.unshift(x.n);return a.join(' / ')};
+const show=n=>['home','make'].forEach(k=>$(k).hidden=k!==n);
+const mineGet=()=>{try{return JSON.parse(localStorage.getItem('uhuar_mine')||'[]')}catch(_){return[]}};
+const draft=()=>{try{localStorage.setItem('uhuar_draft',JSON.stringify(S))}catch(_){}};
+function toast(t){$('msg').textContent=t}
+
+/* ---------- editor ---------- */
+function edRender(){
+  const L=$('list');L.textContent='';$('crumb').textContent='Pasta atual: '+(crumb(ed.cur)||'Início');$('up').hidden=!ed.cur;
+  const kids=S.items.filter(x=>x.p===ed.cur);if(!kids.length)L.append(el('p',0,'Nada aqui ainda.'));
+  kids.forEach(x=>{const r=el('div','row g'),d=el('span','dc');d.style.setProperty('--c',x.c);d.innerHTML=svg(x.i);
+    const t=el('span','tx',x.n);t.onclick=()=>form(x);r.append(d,t);
+    if(x.t==='folder'){const o=el('button','sm','Abrir ›');o.onclick=()=>{ed.cur=x.id;edRender()};r.append(o)}L.append(r)});
+}
+$('up').onclick=()=>{ed.cur=(S.items.find(x=>x.id===ed.cur)||{}).p||'';edRender()};
+let fx=null;
+function opts(box,list,cur,draw,set){box.textContent='';list.forEach(k=>{const b=el('button','dc'+(k===cur?' on':''));draw(b,k);b.onclick=()=>{set(k);opts(box,list,k,draw,set)};box.append(b)})}
+function form(x){
+  const isNew=!x;fx=x?{...x}:{id:uid(),p:ed.cur,t:'folder',n:'',d:'',u:'',i:'folder',c:COL[0]};fx.isNew=isNew;
+  $('mt').textContent=isNew?'Novo item':'Editar';$('ft').value=fx.t;$('fn').value=fx.n;$('fd').value=fx.d;$('fu').value=fx.u;$('fx').hidden=isNew;$('modal').hidden=false;
+  const sync=()=>{$('fu').hidden=$('ft').value!=='link'};$('ft').onchange=sync;sync();
+  opts($('fi'),Object.keys(IC),fx.i,(b,k)=>{b.innerHTML=svg(k);b.style.setProperty('--c','#5ee7ff')},k=>fx.i=k);
+  opts($('fc'),COL,fx.c,(b,k)=>{b.style.setProperty('--c',k);b.style.background=k},k=>fx.c=k);
+}
+$('add').onclick=()=>form();$('fcl').onclick=()=>$('modal').hidden=true;
+$('fs').onclick=()=>{
+  fx.t=$('ft').value;fx.n=$('fn').value.trim();fx.d=$('fd').value.trim();fx.u=fx.t==='link'?$('fu').value.trim():'';
+  if(!fx.n)return $('fn').focus();if(fx.u&&!/^https?:\/\//i.test(fx.u))return alert('O link precisa começar com https://');
+  const {isNew,...it}=fx;if(isNew)S.items.push(it);else S.items=S.items.map(o=>o.id===it.id?it:o);
+  $('modal').hidden=true;draft();edRender()};
+$('fx').onclick=()=>{const gone=new Set([fx.id]);let n;do{n=gone.size;S.items.forEach(x=>{if(gone.has(x.p))gone.add(x.id)})}while(gone.size>n);
+  S.items=S.items.filter(x=>!gone.has(x.id));$('modal').hidden=true;draft();edRender()};
+$('title').oninput=()=>{S.title=$('title').value;draft()};
+
+/* ---------- marker photo ---------- */
+function rate(c){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height).data;let s=0,n=0;
+  for(let i=0;i<c.height-1;i++)for(let j=0;j<c.width-1;j++){const k=(i*c.width+j)*4,r=k+c.width*4;s+=Math.abs(d[k]-d[k+4])+Math.abs(d[k]-d[r]);n++}
+  const m=s/n;return m<6?'Pouco detalhe: o reconhecimento vai falhar. Chegue mais perto ou escolha outro objeto.':m<14?'Detalhe médio: deve funcionar com boa luz.':'Ótimo nível de detalhe.'}
+function setMarker(src){const c=document.createElement('canvas'),e=Math.min(1,800/Math.max(src.width||src.videoWidth,src.height||src.videoHeight));
+  const w=src.width||src.videoWidth,h=src.height||src.videoHeight;c.width=Math.round(w*e);c.height=Math.round(h*e);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  S.r=c.height/c.width;$('q').textContent=rate(c);
+  c.toBlob(b=>{ed.marker=b;$('mk').src=URL.createObjectURL(b);$('mk').hidden=false},'image/jpeg',.9)}
+const stopCam=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('vid').hidden=true;$('shot').hidden=true;$('cam').hidden=false};
+$('cam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}});
+  $('vid').srcObject=stream;await $('vid').play();$('vid').hidden=false;$('shot').hidden=false;$('cam').hidden=true;$('mk').hidden=true}
+  catch(e){toast('Não consegui abrir a câmera. Use "Escolher da galeria".')}};
+$('shot').onclick=()=>{setMarker($('vid'));stopCam()};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)setMarker(await createImageBitmap(f))};
+
+/* ---------- publish ---------- */
+async function compile(blob){const im=new Image();im.src=URL.createObjectURL(blob);await im.decode();
+  const c=new MINDAR.IMAGE.Compiler();await c.compileImageTargets([im],p=>toast('Analisando a imagem… '+Math.round(p)+'%'));return new Blob([await c.exportData()])}
+$('pub').onclick=async()=>{
+  if(!ed.id&&!ed.marker)return toast('Tire a foto do marcador primeiro.');if(!S.items.length)return toast('Adicione pelo menos um item.');
+  $('pub').disabled=true;S.title=$('title').value||'Meu espaço';
+  try{
+    if(ed.id){const r=await fetch('/api/space/'+ed.id+'?key='+ed.key,{method:'PUT',body:JSON.stringify(S)});if(!r.ok)throw 0}
+    else{const mind=await compile(ed.marker),fd=new FormData();fd.append('marker',ed.marker,'m.jpg');fd.append('mind',mind,'t.mind');fd.append('space',JSON.stringify(S));
+      const r=await fetch('/api/space',{method:'POST',body:fd});if(!r.ok)throw 0;const j=await r.json();ed.id=j.id;ed.key=j.key;
+      localStorage.setItem('uhuar_mine',JSON.stringify([...mineGet(),{id:j.id,key:j.key,title:S.title}]))}
+    const pub=location.origin+'/s/'+ed.id;$('pl').href=$('pl').textContent=pub;$('test').href=pub;$('el').value=pub.replace('/s/','/#e=')+'.'+ed.key;
+    $('done').hidden=false;toast('Publicado. O link já funciona.');$('done').scrollIntoView({behavior:'smooth'});
+  }catch(_){toast('Não consegui publicar. Tente de novo.')}
+  $('pub').disabled=false};
+function openEditor(fresh){show('make');$('done').hidden=true;$('title').value=S.title;edRender();if(fresh){$('mk').hidden=true;$('q').textContent=''}}
+$('new').onclick=()=>{let d;try{d=JSON.parse(localStorage.getItem('uhuar_draft'))}catch(_){}S=d&&d.items?d:{title:'',r:.75,items:[]};ed={cur:'',id:null,key:null,marker:null};openEditor(true)};
+$('mback').onclick=()=>{stopCam();show('home');renderMine()};
+function renderMine(){const L=mineGet();$('mine').hidden=!L.length;$('minel').textContent='';
+  L.forEach(m=>{const r=el('div','row'),t=el('span','tx',m.title);const a=el('a','sm','Abrir');a.href='/s/'+m.id;a.style.color='inherit';
+    const b=el('button','sm','Editar');b.onclick=()=>loadEdit(m.id,m.key);r.append(t,a,b);$('minel').append(r)})}
+async function loadEdit(id,key){const r=await fetch('/api/space/'+id);if(!r.ok)return alert('Espaço não encontrado');S=await r.json();ed={cur:'',id,key,marker:null};openEditor(false)}
+
+/* ---------- AR viewer: the glass "operating system" ---------- */
+function osRender(){
+  const cur=hist[hi],it=S.items.find(x=>x.id===cur),box=$('os');box.textContent='';box.classList.remove('in');void box.offsetWidth;box.classList.add('in');
+  const top=el('div','top'),bk=el('button','nv','‹'),fw=el('button','nv','›'),hm=el('button','nv');hm.innerHTML=svg('home');bk.setAttribute('aria-label','Voltar');fw.setAttribute('aria-label','Avançar');hm.setAttribute('aria-label','Início');
+  bk.disabled=hi===0;fw.disabled=hi>=hist.length-1;bk.onclick=()=>{hi--;osRender()};fw.onclick=()=>{hi++;osRender()};hm.onclick=()=>go('');
+  top.append(bk,fw,hm,el('div','path',(S.title||'UHU')+(cur?' / '+crumb(cur):'')));box.append(top,el('h2',0,it?it.n:S.title||'Início'));
+  if(it&&it.d)box.append(el('p','desc',it.d));
+  if(it&&it.t==='link'&&/^https?:\/\//i.test(it.u)){const a=el('a','b','Abrir link ↗');a.href=it.u;a.target='_blank';a.rel='noopener noreferrer';box.append(a,el('small',0,new URL(it.u).hostname))}
+  if(!it||it.t==='folder'){const g=el('div','grid'),kids=S.items.filter(x=>x.p===cur);if(!kids.length)box.append(el('p',0,'Pasta vazia.'));
+    kids.forEach(x=>{const b=el('button','it'),d=el('span','dc');d.style.setProperty('--c',x.c);b.style.setProperty('--c',x.c);d.innerHTML=svg(x.i);b.append(d,el('span','lb',x.n));b.onclick=()=>go(x.id);g.append(b)});box.append(g)}
+}
+function go(id){hist=hist.slice(0,hi+1);hist.push(id);hi++;osRender()}
+async function startAR(id){
+  const r=await fetch('/api/space/'+id);if(!r.ok){show('home');return alert('Espaço não encontrado')}S=await r.json();
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});s.getTracks().forEach(t=>t.stop());await new Promise(r=>setTimeout(r,400))}
+  catch(e){return alert('A câmera está bloqueada. Permita a câmera no cadeado do endereço e recarregue.')}
+  ['home','make'].forEach(k=>$(k).hidden=true);$('hud').hidden=false;hist=[''];hi=0;
+  document.body.insertAdjacentHTML('beforeend','<a-scene mindar-image="imageTargetSrc: /api/space/'+id+'/target.mind; uiLoading: no; uiScanning: no; uiError: no; missTolerance: 70; warmupTolerance: 3" color-space="sRGB" renderer="alpha: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false"><a-camera position="0 0 0" look-controls="enabled: false"></a-camera>'
+   +'<a-entity id="t" mindar-image-target="targetIndex: 0"><a-plane width="1" height="'+(S.r||.75)+'" position="0 0 0.01" material="shader: flat; color: #5ee7ff; opacity: .14; transparent: true" animation="property: material.opacity; from: .06; to: .3; dur: 1300; dir: alternate; loop: true; easing: easeInOutSine"></a-plane>'
+   +'<a-ring radius-inner="0.46" radius-outer="0.475" position="0 0 0.03" material="shader: flat; color: #b46bff" animation="property: scale; from: .88 .88 1; to: 1.05 1.05 1; dur: 1600; dir: alternate; loop: true; easing: easeInOutSine"></a-ring></a-entity></a-scene>');
+  const sc=document.querySelector('a-scene'),t=$('t');let hide=null,pinned=false;
+  sc.addEventListener('arReady',()=>$('st').textContent='Aponte para o objeto marcador');
+  sc.addEventListener('arError',()=>$('st').textContent='Erro ao abrir a câmera');
+  t.addEventListener('targetFound',()=>{clearTimeout(hide);$('st').textContent=S.title||'UHU';if($('os').hidden){$('os').hidden=false;osRender()}if(navigator.vibrate)navigator.vibrate(50)});
+  t.addEventListener('targetLost',()=>{if(pinned)return;$('st').textContent='Aponte para o objeto marcador';hide=setTimeout(()=>{$('os').hidden=true},6000)});
+  $('pin').onclick=()=>{const sys=sc.systems['mindar-image-system'];pinned=!pinned;pinned?(clearTimeout(hide),sys.pause()):sys.unpause();$('pin').textContent=pinned?'Continuar':'Fixar'};
+  $('out').onclick=()=>{location.href='/'};
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(_){}
+}
+/* ---------- start ---------- */
+renderMine();
+const m=location.pathname.match(/^\/s\/([a-z0-9]{8})$/),e=location.hash.match(/^#e=([a-z0-9]{8})\.([a-f0-9]{32})$/);
+if(m)startAR(m[1]);else if(e)loadEdit(e[1],e[2]);
+</script></body></html>
